@@ -1,41 +1,47 @@
 import { Indicator, Root } from "@radix-ui/react-checkbox";
 import { useId } from "react";
+import CheckIcon from "../../../assets/icons/check-icon.svg";
 import { cn } from "../../../lib/utils";
-import type { CheckboxProps } from "./Checkbox.types";
+import {
+  type CheckboxProps,
+  checkboxIndicatorVariants,
+  checkboxVariants,
+} from "./Checkbox.types";
 
 export const Checkbox = ({
   className,
   label,
   secondaryLabel,
   id,
+  size,
   ...props
 }: CheckboxProps) => {
   const generatedId = useId();
   const checkboxId = id ?? generatedId;
   const descriptionId = `${checkboxId}-description`;
 
+  const box = (
+    <Root
+      id={checkboxId}
+      data-slot="checkbox"
+      aria-describedby={label && secondaryLabel ? descriptionId : undefined}
+      className={cn(checkboxVariants({ size }), className)}
+      {...props}
+    >
+      <Indicator
+        data-slot="checkbox-indicator"
+        className={checkboxIndicatorVariants({ size })}
+      >
+        <CheckIcon aria-hidden="true" />
+      </Indicator>
+    </Root>
+  );
+
+  if (!label) return box;
+
   return (
     <div className="flex items-start group">
-      <Root
-        id={checkboxId}
-        data-slot="checkbox"
-        aria-describedby={secondaryLabel ? descriptionId : undefined}
-        className={cn(
-          "peer shrink-0 rounded-xs border shadow-xs transition-all outline-none",
-          "size-3.5 border-input dark:bg-gi-primary/30",
-          "focus-visible:ring-2 focus-visible:ring-gi-primary focus-visible:ring-offset-2 ring-offset-background",
-          "data-[state=checked]:bg-gi-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-gi-dark-ash",
-          "aria-invalid:border-gi-red aria-invalid:ring-gi-red/20 dark:aria-invalid:ring-gi-red/40",
-          "disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
-          className,
-        )}
-        {...props}
-      >
-        <Indicator
-          data-slot="checkbox-indicator"
-          className="grid place-content-center text-current transition-none"
-        ></Indicator>
-      </Root>
+      {box}
 
       <div className="flex flex-col ml-2 select-none">
         <label
