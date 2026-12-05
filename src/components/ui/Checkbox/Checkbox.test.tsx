@@ -2,6 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Checkbox } from "./Checkbox";
 
+vi.mock("@/assets/icons/check-icon.svg", () => ({
+  default: (props: object) => <svg data-testid="check-icon" {...props} />,
+}));
+
 describe("<Checkbox />", () => {
   it("should render with default props", () => {
     render(<Checkbox label="Label" />);
@@ -101,6 +105,99 @@ describe("<Checkbox />", () => {
 
       expect(item1).toBeChecked();
       expect(item2).not.toBeChecked();
+    });
+  });
+
+  describe("when it is ticked", () => {
+    it("should show the check mark, hidden from assistive technology", () => {
+      render(<Checkbox label="Label" checked />);
+      const icon = screen.getByTestId("check-icon");
+
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      expect(screen.getByRole("checkbox")).toHaveAttribute(
+        "data-state",
+        "checked",
+      );
+    });
+
+    it("should fill the box with the primary colour and scale the mark in", () => {
+      render(<Checkbox label="Label" checked />);
+
+      expect(screen.getByRole("checkbox")).toHaveClass(
+        "data-[state=checked]:bg-gi-primary",
+        "transition-colors",
+        "duration-300",
+        "motion-reduce:transition-none",
+      );
+      expect(
+        screen
+          .getByRole("checkbox")
+          .querySelector("[data-slot='checkbox-indicator']"),
+      ).toHaveClass(
+        "data-[state=checked]:animate-in",
+        "data-[state=checked]:zoom-in-50",
+        "data-[state=unchecked]:animate-out",
+        "motion-reduce:animate-none",
+      );
+    });
+  });
+
+  describe("when it is not ticked", () => {
+    it("should show no check mark", () => {
+      render(<Checkbox label="Label" checked={false} />);
+
+      expect(screen.queryByTestId("check-icon")).not.toBeInTheDocument();
+    });
+
+    it("should show the mark once it is clicked, and hide it on the next click", async () => {
+      const user = userEvent.setup();
+      render(<Checkbox label="Label" />);
+
+      await user.click(screen.getByRole("checkbox"));
+      expect(screen.getByTestId("check-icon")).toBeInTheDocument();
+
+      await user.click(screen.getByRole("checkbox"));
+      expect(screen.queryByTestId("check-icon")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a size", () => {
+    it("should draw a 14 px box by default and a 20 px box when big", () => {
+      const { rerender } = render(<Checkbox label="Label" checked />);
+      expect(screen.getByRole("checkbox")).toHaveClass("size-3.5");
+
+      rerender(<Checkbox label="Label" size="big" checked />);
+      expect(screen.getByRole("checkbox")).toHaveClass("size-5");
+      expect(
+        screen
+          .getByRole("checkbox")
+          .querySelector("[data-slot='checkbox-indicator']"),
+      ).toHaveClass("[&_svg]:w-3");
+    });
+  });
+
+  describe("given no label", () => {
+    it("should render the box alone, named by aria-label", () => {
+      const { container } = render(<Checkbox aria-label="Rowerzysta" />);
+
+      expect(container.querySelector("label")).toBeNull();
+      expect(
+        screen.getByRole("checkbox", { name: "Rowerzysta" }),
+      ).toBeInTheDocument();
+    });
+
+    it("should take its name from a wrapping label, which toggles it", async () => {
+      const user = userEvent.setup();
+      render(
+        <label>
+          <span>Rowerzysta</span>
+          <Checkbox />
+        </label>,
+      );
+      const checkbox = screen.getByRole("checkbox", { name: "Rowerzysta" });
+
+      await user.click(screen.getByText("Rowerzysta"));
+      expect(checkbox).toBeChecked();
     });
   });
 });
