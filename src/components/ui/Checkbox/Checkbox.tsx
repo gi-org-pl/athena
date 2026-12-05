@@ -24,7 +24,7 @@ export const Checkbox = ({
     <Root
       id={checkboxId}
       data-slot="checkbox"
-      aria-describedby={secondaryLabel ? descriptionId : undefined}
+      aria-describedby={label && secondaryLabel ? descriptionId : undefined}
       className={cn(checkboxVariants({ size }), className)}
       {...props}
     >

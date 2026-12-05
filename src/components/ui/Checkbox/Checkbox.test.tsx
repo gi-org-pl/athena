@@ -177,6 +177,15 @@ describe("<Checkbox />", () => {
   });
 
   describe("given no label", () => {
+    it("should point to no description, as none is rendered without a label", () => {
+      render(<Checkbox aria-label="Rowerzysta" secondaryLabel="Lost" />);
+
+      expect(screen.getByRole("checkbox")).not.toHaveAttribute(
+        "aria-describedby",
+      );
+      expect(screen.queryByText("Lost")).not.toBeInTheDocument();
+    });
+
     it("should render the box alone, named by aria-label", () => {
       const { container } = render(<Checkbox aria-label="Rowerzysta" />);
 

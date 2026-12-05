@@ -4,8 +4,8 @@ import type { ComponentProps } from "react";
 
 export type CheckboxProps = ComponentProps<typeof Root> &
   VariantProps<typeof checkboxVariants> & {
-    // Without a label only the box is rendered: name it with aria-label or
-    // aria-labelledby, or put it inside a <label> of its own.
+    // Without a label only the box is rendered, and no secondary label: name
+    // it with aria-label or aria-labelledby, or put it inside a <label>.
     label?: string;
     secondaryLabel?: string;
   };
