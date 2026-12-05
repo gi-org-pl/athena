@@ -67,6 +67,11 @@
   --color-gi-blue-lightest: var(--gi-blue-lightest);
   --color-gi-light-gray: var(--gi-light-gray);
   --color-gi-light-gray-dark: var(--gi-light-gray-dark);
+  --color-gi-category-1: var(--gi-category-1);
+  --color-gi-category-2: var(--gi-category-2);
+  --color-gi-category-3: var(--gi-category-3);
+  --color-gi-category-4: var(--gi-category-4);
+  --color-gi-category-5: var(--gi-category-5);
 }
 
 :root {
@@ -128,6 +133,14 @@
   --gi-blue-lightest: oklch(0.9357 0.031 257.23);
   --gi-light-gray: oklch(0.9602 0.0034 247.86);
   --gi-light-gray-dark: oklch(0.9054 0.0092 258.34);
+  /* Categorical colours, assigned in this order (slot 1 for the first category): distinct from
+     the status red and green and from the primary colours, white text on each at least 4.5:1,
+     and colour-blind safe as a set (OKLab dE x100 >= 8 between any two under protan and deutan). */
+  --gi-category-1: oklch(0.5695 0.1997 256.69);
+  --gi-category-2: oklch(0.4853 0.1319 48.12);
+  --gi-category-3: oklch(0.5805 0.1197 324.25);
+  --gi-category-4: oklch(0.4404 0.2103 281.97);
+  --gi-category-5: oklch(0.439 0.1796 353.94);
 }
 
 .dark {
