@@ -137,7 +137,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
           }}
         >
           <div className={headerVariants()}>
-            <div className="flex-1 min-w-0">
+            <div className={cn("flex-1 min-w-0", isClosable && "pt-1")}>
               <h2 id={titleId} className="font-semibold break-words">
                 {title}
               </h2>
