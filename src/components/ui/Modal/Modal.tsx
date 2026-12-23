@@ -4,6 +4,7 @@ import {
   type TransitionEvent,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -37,6 +38,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
   ) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const previouslyFocusedElement = useRef<HTMLElement | null>(null);
+    const handleEscape = useRef<() => void>(() => undefined);
 
     const titleId = useId();
     const [isRendered, setIsRendered] = useState(isOpen);
@@ -59,6 +61,15 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
       };
     }, [isOpen]);
 
+    // The focus effect reads this from a ref, so a new `onClose` or a changed
+    // `isClosable` does not run it again: that would move the focus from the
+    // control in use to the first one.
+    useLayoutEffect(() => {
+      handleEscape.current = () => {
+        if (isClosable) onClose();
+      };
+    });
+
     useEffect(() => {
       if (!isOpen || !isRendered) return;
 
@@ -78,8 +89,8 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
       (initialFocusRef?.current ?? getTabStops()[0])?.focus();
 
       const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape" && isClosable) {
-          onClose();
+        if (e.key === "Escape") {
+          handleEscape.current();
           return;
         }
 
@@ -140,7 +151,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
         document.removeEventListener("keydown", handleKeyDown);
         previouslyFocusedElement.current?.focus();
       };
-    }, [isOpen, isRendered, isClosable, onClose, initialFocusRef]);
+    }, [isOpen, isRendered, initialFocusRef]);
 
     if (!isRendered) return null;
 
