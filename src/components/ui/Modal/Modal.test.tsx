@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Modal } from "./Modal";
 
@@ -420,5 +420,73 @@ describe("Modal", () => {
 
       expect(screen.getByRole("button", { name: "Close modal" })).toHaveFocus();
     });
+  });
+
+  describe("the focus while the dialog is open", () => {
+    it("stays in the field when every render gives a new onClose", async () => {
+      const Dialog = () => {
+        const [reason, setReason] = useState("");
+
+        return (
+          <Modal {...baseProps} onClose={() => undefined}>
+            <input
+              aria-label="Reason"
+              value={reason}
+              onChange={(event) => setReason(event.target.value)}
+            />
+          </Modal>
+        );
+      };
+
+      render(<Dialog />);
+
+      const field = screen.getByRole("textbox", { name: "Reason" });
+
+      await userEvent.click(field);
+      await userEvent.keyboard("New questions");
+
+      expect(field).toHaveValue("New questions");
+      expect(field).toHaveFocus();
+    });
+
+    it("stays where it is when the dialog stops being closable", () => {
+      const fields = (
+        <>
+          <input aria-label="First" />
+          <input aria-label="Second" />
+        </>
+      );
+      const { rerender } = render(<Modal {...baseProps}>{fields}</Modal>);
+
+      screen.getByRole("textbox", { name: "Second" }).focus();
+      rerender(
+        <Modal {...baseProps} isClosable={false}>
+          {fields}
+        </Modal>,
+      );
+
+      expect(screen.getByRole("textbox", { name: "Second" })).toHaveFocus();
+    });
+  });
+
+  it("calls the onClose of the last render on Escape", () => {
+    const older = vi.fn();
+    const newer = vi.fn();
+    const { rerender } = render(<Modal {...baseProps} onClose={older} />);
+
+    rerender(<Modal {...baseProps} onClose={newer} />);
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    expect(newer).toHaveBeenCalledTimes(1);
+    expect(older).not.toHaveBeenCalled();
+  });
+
+  it("does not close on Escape when it is not closable", () => {
+    const onClose = vi.fn();
+
+    render(<Modal {...baseProps} onClose={onClose} isClosable={false} />);
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    expect(onClose).not.toHaveBeenCalled();
   });
 });
