@@ -41,7 +41,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
           <TooltipTrigger asChild>
             <span
               ref={ref}
-              className={cn("cursor-pointer inline-block", className)}
+              className={cn("inline-block", className)}
               {...props}
             >
               {children}

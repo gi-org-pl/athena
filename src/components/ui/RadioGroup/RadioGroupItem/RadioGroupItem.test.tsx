@@ -76,4 +76,30 @@ describe("<RadioGroupItem />", () => {
       expect(item2).toBeChecked();
     });
   });
+
+  describe("pointer and hover", () => {
+    it("should show a pointer and a hover border when enabled", () => {
+      render(
+        <RadioGroup>
+          <RadioGroupItem value="item-1" />
+        </RadioGroup>,
+      );
+      const item = screen.getByRole("radio");
+      expect(item).toHaveClass(
+        "cursor-pointer",
+        "enabled:hover:border-gi-gray",
+      );
+    });
+
+    it("should keep the not-allowed cursor and no plain hover when disabled", () => {
+      render(
+        <RadioGroup>
+          <RadioGroupItem value="item-1" disabled />
+        </RadioGroup>,
+      );
+      const item = screen.getByRole("radio");
+      expect(item).toHaveClass("disabled:cursor-not-allowed");
+      expect(item.className).not.toMatch(/(^|\s)hover:/);
+    });
+  });
 });

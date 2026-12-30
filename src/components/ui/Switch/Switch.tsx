@@ -14,7 +14,7 @@ export const Switch = forwardRef<
     ref={ref}
     data-slot="switch"
     className={cn(
-      "peer inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-[3px] focus-visible:border-ring focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-gi-primary data-[state=unchecked]:bg-input",
+      "peer inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all motion-reduce:transition-none cursor-pointer outline-none focus-visible:ring-[3px] focus-visible:border-ring focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-gi-primary data-[state=unchecked]:bg-input enabled:data-[state=unchecked]:hover:bg-gi-dark-ash enabled:data-[state=checked]:hover:bg-gi-primary-hover",
       className,
     )}
     {...props}
