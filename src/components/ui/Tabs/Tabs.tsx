@@ -93,7 +93,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                 ${isFullWidth ? "flex-1" : ""}
                 flex items-center justify-center
                 text-gi-primary font-bold
-                relative z-10 transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gi-primary
+                relative z-10 transition-colors duration-300 motion-reduce:transition-none cursor-pointer aria-[selected=false]:hover:bg-gi-ash/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gi-primary
               `}
             >
               {item.label}

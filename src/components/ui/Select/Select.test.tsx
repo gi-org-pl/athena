@@ -277,4 +277,21 @@ describe("<Select /> - Full Coverage", () => {
       );
     });
   });
+
+  describe("hover", () => {
+    it("darkens the trigger on hover when enabled", () => {
+      render(<Select {...defaultProps} />);
+      expect(screen.getByRole("button")).toHaveClass(
+        "cursor-pointer",
+        "hover:bg-gi-dark-ash",
+      );
+    });
+
+    it("has no hover and shows not-allowed when disabled", () => {
+      render(<Select {...defaultProps} isDisabled />);
+      const trigger = screen.getByRole("button");
+      expect(trigger).toHaveClass("cursor-not-allowed");
+      expect(trigger).not.toHaveClass("hover:bg-gi-dark-ash");
+    });
+  });
 });

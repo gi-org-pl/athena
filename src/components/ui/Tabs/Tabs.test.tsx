@@ -319,4 +319,17 @@ describe("<Tabs />", () => {
       expect(indicator).toHaveStyle({ left: "0px", width: "0px" });
     });
   });
+
+  describe("hover", () => {
+    it("should give only the tabs that are not open a hover background", () => {
+      render(
+        <Tabs items={defaultItems} value="tab1" onValueChange={vi.fn()} />,
+      );
+      const [open, closed] = screen.getAllByRole("tab");
+      expect(open).toHaveClass("aria-[selected=false]:hover:bg-gi-ash/50");
+      expect(open).toHaveAttribute("aria-selected", "true");
+      expect(closed).toHaveAttribute("aria-selected", "false");
+      expect(closed).toHaveClass("cursor-pointer");
+    });
+  });
 });

@@ -103,4 +103,24 @@ describe("<Switch />", () => {
       expect(switchElement).toHaveAttribute("aria-required", "true");
     });
   });
+
+  describe("pointer and hover", () => {
+    it("should show a pointer and a hover state when enabled", () => {
+      render(<Switch aria-label="Hover switch" />);
+      const switchElement = screen.getByRole("switch");
+      expect(switchElement).toHaveClass("cursor-pointer");
+      expect(switchElement).toHaveClass(
+        "enabled:data-[state=unchecked]:hover:bg-gi-dark-ash",
+        "enabled:data-[state=checked]:hover:bg-gi-primary-hover",
+      );
+    });
+
+    it("should keep the not-allowed cursor and no hover when disabled", () => {
+      render(<Switch disabled aria-label="Disabled switch" />);
+      const switchElement = screen.getByRole("switch");
+      expect(switchElement).toBeDisabled();
+      expect(switchElement).toHaveClass("disabled:cursor-not-allowed");
+      expect(switchElement.className).not.toMatch(/(^|\s)hover:/);
+    });
+  });
 });

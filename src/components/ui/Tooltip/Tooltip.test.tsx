@@ -81,4 +81,15 @@ describe("Tooltip", () => {
     const tooltip = await waitFor(() => screen.getByTestId("t-delay"));
     expect(tooltip).toHaveTextContent("Delayed");
   });
+
+  it("should not show a pointer on the trigger, which cannot be pressed", () => {
+    render(
+      <Tooltip content="Info" dataTestId="t-cursor">
+        <span>Trigger</span>
+      </Tooltip>,
+    );
+    expect(screen.getByText("Trigger").parentElement).not.toHaveClass(
+      "cursor-pointer",
+    );
+  });
 });
